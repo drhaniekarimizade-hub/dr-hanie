@@ -1,0 +1,47 @@
+{
+  "name": "dental-clinic-manager-hanie-karimizadeh",
+  "version": "3.22.0",
+  "description": "Offline dental clinic management application",
+  "main": "main.js",
+  "author": "Hamed Karimizadeh",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "23.6.0"
+  },
+  "build": {
+    "appId": "ir.hamedkarimizadeh.dentalclinicmanager",
+    "productName": "مدیریت مطب دندانپزشکی",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "DentalClinicManager-3.22-Windows-x64-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "مدیریت مطب دندانپزشکی"
+    }
+  }
+}
